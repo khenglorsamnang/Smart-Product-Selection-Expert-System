@@ -181,7 +181,7 @@ Products exceeding the user's maximum budget are excluded from recommendations u
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Smart-Product-Selection-Expert-System.git
+git clone https://github.com/khenglorsamnang/Smart-Product-Selection-Expert-System.git
 ```
 
 ### Step 2: Open Project Folder
