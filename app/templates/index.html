@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Find Your Product{% endblock %}
+{% block content %}
+<header class="hero">
+    <span class="eyebrow">AI-inspired Expert System</span>
+    <h1>Smart Product Selection</h1>
+    <p>Tell us your budget and needs. Our rule-based engine will rank suitable products.</p>
+</header>
+
+<form class="selector-card" action="{{ url_for('main.recommend') }}" method="post">
+    <div class="field">
+        <label for="category">Product category</label>
+        <select id="category" name="category" required>
+            <option value="laptop">Laptop</option>
+            <option value="phone">Phone</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="budget">Maximum budget ($)</label>
+        <input id="budget" name="budget" type="number" min="1" step="1" value="500" required>
+    </div>
+    <div class="field">
+        <label for="purpose">Primary purpose</label>
+        <select id="purpose" name="purpose" required>
+            <option value="programming">Programming</option>
+            <option value="gaming">Gaming</option>
+            <option value="design">Design</option>
+            <option value="office">Office work</option>
+            <option value="general">General use</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="minimum_ram">Minimum RAM (GB)</label>
+        <input id="minimum_ram" name="minimum_ram" type="number" min="0" step="1" value="8">
+    </div>
+    <div class="field">
+        <label for="minimum_storage">Minimum storage (GB)</label>
+        <input id="minimum_storage" name="minimum_storage" type="number" min="0" step="128" value="256">
+    </div>
+    <button type="submit">Find Recommendations</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Recommended Products{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; Change requirements</a>
+<header class="hero compact">
+    <span class="eyebrow">{{ category|title }} recommendations</span>
+    <h1>Best matches for ${{ budget|round|int }}</h1>
+    <p>Optimized for {{ purpose|title }} use.</p>
+</header>
+
+{% if recommendations %}
+<section class="recommendation-list">
+    {% for product in recommendations %}
+    <article class="product-card">
+        <div class="rank">{{ loop.index }}</div>
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <div class="specs">
+                <span><b>CPU</b> {{ product.cpu }}</span>
+                <span><b>RAM</b> {{ product.ram }} GB</span>
+                <span><b>Storage</b> {{ product.storage }} GB</span>
+            </div>
+            <ul>
+                {% for reason in product.reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="product-price">
+            <strong>${{ product.price|round|int }}</strong>
+            <span>{{ product.score|round|int }}% match</span>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="empty-state">
+    <h2>No products match this budget</h2>
+    <p>Try a higher budget or a lower RAM/storage requirement.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{
+  "programming": {"minimum_ram":16,"minimum_storage":512,"minimum_cpu_level":3},
+  "gaming": {"minimum_ram":16,"minimum_storage":1000,"minimum_cpu_level":4},
+  "design": {"minimum_ram":16,"minimum_storage":512,"minimum_cpu_level":4},
+  "office": {"minimum_ram":8,"minimum_storage":256,"minimum_cpu_level":2},
+  "general": {"minimum_ram":8,"minimum_storage":256,"minimum_cpu_level":2}
+}
