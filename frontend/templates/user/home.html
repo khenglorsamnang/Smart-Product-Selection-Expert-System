@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+{% block title %}Smart Product Selection - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="home-hero">
+    <div class="home-hero-copy">
+      <span class="eyebrow">Rule-based product guidance</span>
+      <h1>Choose the right product with clear, explainable recommendations.</h1>
+      <p>Tell the expert system your budget, purpose, and required specifications. It evaluates real product facts and saved IF–THEN rules, then explains every result.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('recommendation.recommend') }}">Start a recommendation</a>
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('products.list_products') }}">Explore products</a>
+      </div>
+    </div>
+    <div class="home-hero-mark" aria-hidden="true"><span>S</span><small>FACTS → RULES → REASONS</small></div>
+  </section>
+
+  <section class="home-section" id="categories">
+    <div class="section-heading">
+      <div><span class="eyebrow">Browse by need</span><h2>Product categories</h2></div>
+      <a class="btn btn-outline-primary" href="{{ url_for('products.list_products') }}">View catalog</a>
+    </div>
+    <div class="row g-3">
+      {% for category in categories %}
+      <div class="col-md-6 col-xl-4">
+        <article class="card category-landing-card h-100">
+          <div class="card-body">
+            <span class="category-symbol">{{ category.name[:3]|upper }}</span>
+            <h3 class="h5 mt-3">{{ category.name }}</h3>
+            <p class="text-secondary">{{ category.description or 'Compare products using their specifications and expert rules.' }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-secondary">{{ category.products|selectattr('is_active')|list|length }} products available</span>
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('recommendation.recommend') }}">Get recommendations</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% else %}
+      <div class="col-12"><div class="card empty-state">No product categories are available right now.</div></div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

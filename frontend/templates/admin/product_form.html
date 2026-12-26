@@ -1,0 +1,30 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ 'Edit' if product else 'Create' }} Product - SPS_ES{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ 'Edit' if product else 'Create' }} Product</h1><p>Define catalog information and recommendation attributes.</p></div></div>
+<form method="post" class="card shadow-sm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body row g-3">
+        <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ form_data.get('name', product.name if product else '') }}" required maxlength="160"></div>
+        <div class="col-md-3"><label class="form-label">Brand</label><input class="form-control" name="brand" value="{{ form_data.get('brand', product.brand if product else '') }}" required maxlength="80"></div>
+        <div class="col-md-3"><label class="form-label">Price (USD)</label><input class="form-control" name="price" type="number" min="0" step="0.01" value="{{ form_data.get('price', product.price if product else '') }}" required></div>
+        <div class="col-md-6"><label class="form-label">Category</label><select class="form-select" name="category_id" required>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if form_data.get('category_id', product.category_id|string if product else '')|string == category.id|string }}>{{ category.name }}{{ ' (inactive)' if not category.is_active }}</option>{% endfor %}</select></div>
+        <div class="col-md-6">
+            <label class="form-label" for="imageUrl">Product image URL</label>
+            <input class="form-control" id="imageUrl" name="image_url" type="text" inputmode="url" autocomplete="url" aria-describedby="imageUrlHelp" value="{{ form_data.get('image_url', product.image_url if product else '') }}" maxlength="255">
+            <div class="form-text" id="imageUrlHelp">Use an HTTP(S) image URL or a root-relative path such as /static/images/product.jpg.</div>
+            <div class="product-image-preview-frame">
+                <img
+                    class="product-image-preview js-fallback-image"
+                    id="productImagePreview"
+                    src="{{ preview_image_url }}"
+                    data-fallback-src="{{ url_for('static', filename='images/placeholder.svg') }}"
+                    alt="Product image preview">
+            </div>
+        </div>
+        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3">{{ form_data.get('description', product.description if product else '') }}</textarea></div>
+        <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_active" id="is_active" {{ 'checked' if ((form_data.get('is_active') == 'on') if form_data else (not product or product.is_active)) }}><label class="form-check-label" for="is_active">Active</label></div></div>
+    </div>
+    <div class="card-footer text-end"><a class="btn btn-outline-secondary" href="{{ url_for('admin.products') }}">Cancel</a> <button class="btn btn-primary">Save</button></div>
+</form>
+{% endblock %}

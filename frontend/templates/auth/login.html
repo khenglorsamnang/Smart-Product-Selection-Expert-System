@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %} {% block title %}Admin Login - SPS_ES{%
+endblock %} {% block body_class %}login-body{% endblock %} {% block auth_content
+%}
+<div class="login-page">
+  <section class="login-brand-panel">
+    <div class="d-flex align-items-center gap-3">
+      <div class="brand-mark">S</div>
+      <strong>SPS_ES</strong>
+    </div>
+    <div class="login-brand-copy">
+      <span class="eyebrow text-warning">Administration</span>
+      <h1>Manage intelligent recommendations.</h1>
+      <p>
+        Maintain products, knowledge rules, and expert-system configuration from
+        one secure workspace.
+      </p>
+    </div>
+    <small class="text-white-50">Rule-based product selection system</small>
+  </section>
+  <section class="login-form-panel">
+    <div class="login-card">
+      <h1 class="h3 fw-bold mb-2">Welcome back</h1>
+      <p class="text-secondary mb-4">Sign in to your administrator account.</p>
+      {% include "components/_notifications.html" %}
+      <form method="post" id="loginForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <input
+            class="form-control"
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+            autofocus
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="form-control"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              data-target="#password"
+              aria-label="Show password"
+            >
+              ◉
+            </button>
+          </div>
+        </div>
+        <button
+          class="btn btn-primary w-100 py-2"
+          type="submit"
+          data-loading-text="Signing in..."
+        >
+          <span>Sign in</span>
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

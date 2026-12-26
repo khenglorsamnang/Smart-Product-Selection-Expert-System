@@ -1,0 +1,19 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ 'Edit' if rule else 'Create' }} Rule - SPS_ES{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ 'Edit' if rule else 'Create' }} Expert Rule</h1><p>Set the category, purpose, priority, and recommendation for this rule.</p></div></div>
+<form method="post" class="card shadow-sm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body row g-3">
+        <div class="col-md-3"><label class="form-label">Rule code</label><input class="form-control" name="rule_code" value="{{ form_data.get('rule_code', rule.rule_code if rule else '') }}" required maxlength="40"></div>
+        <div class="col-md-5"><label class="form-label">Rule name</label><input class="form-control" name="rule_name" value="{{ form_data.get('rule_name', rule.rule_name if rule else '') }}" required maxlength="120"></div>
+        <div class="col-md-4"><label class="form-label">Category</label><select class="form-select" name="category_id" required>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if form_data.get('category_id', rule.category_id|string if rule else '')|string == category.id|string }}>{{ category.name }}{{ ' (inactive)' if not category.is_active }}</option>{% endfor %}</select></div>
+        <div class="col-md-4"><label class="form-label">Purpose</label><input class="form-control" name="purpose" value="{{ form_data.get('purpose', rule.purpose if rule else '') }}" placeholder="Optional" maxlength="80"></div>
+        <div class="col-md-2"><label class="form-label">Weight</label><input class="form-control" name="weight" type="number" min="0" value="{{ form_data.get('weight', rule.weight if rule else 10) }}" required></div>
+        <div class="col-md-2"><label class="form-label">Priority</label><input class="form-control" name="priority" type="number" min="0" value="{{ form_data.get('priority', rule.priority if rule else 100) }}" required></div>
+        <div class="col-md-4"><label class="form-label">Conclusion</label><input class="form-control" name="conclusion" value="{{ form_data.get('conclusion', rule.conclusion if rule else '') }}" required maxlength="255"></div>
+        <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_active" id="is_active" {{ 'checked' if ((form_data.get('is_active') == 'on') if form_data else (not rule or rule.is_active)) }}><label class="form-check-label" for="is_active">Enabled</label></div></div>
+    </div>
+    <div class="card-footer text-end"><a class="btn btn-outline-secondary" href="{{ url_for('rules.rules') }}">Cancel</a> <button class="btn btn-primary">Save</button></div>
+</form>
+{% endblock %}

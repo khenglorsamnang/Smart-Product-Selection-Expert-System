@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}SPS_ES{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/favicon.svg') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Siemreap&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/main.css') }}"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    {% if request.endpoint and request.endpoint.startswith('auth.') %} {% block
+    auth_content %}{% endblock %} {% else %} {% set is_admin_shell =
+    session.get('role') == 'admin' and request.path.startswith('/admin') %} {%
+    if is_admin_shell %}
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SPS_ES</strong><small>Expert System</small></div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a
+          href="{{ url_for('admin.dashboard') }}"
+          class="{{ 'active' if request.endpoint == 'admin.dashboard' }}"
+          ><span class="nav-icon">⌂</span><span>Dashboard</span></a
+        >
+        <a
+          href="{{ url_for('admin.products') }}"
+          class="{{ 'active' if request.endpoint in ['admin.products','admin.product_form','admin.specifications'] }}"
+          ><span class="nav-icon">▦</span><span>Products</span></a
+        >
+        <a
+          href="{{ url_for('categories.categories') }}"
+          class="{{ 'active' if request.endpoint in ['categories.categories','categories.edit_category','categories.delete_category'] }}"
+          ><span class="nav-icon">◇</span><span>Categories</span></a
+        >
+        <a
+          href="{{ url_for('rules.rules') }}"
+          class="{{ 'active' if request.endpoint in ['rules.rules','rules.rule_form','rules.toggle_rule','rules.delete_rule'] }}"
+          ><span class="nav-icon">≋</span><span>Expert Rules</span></a
+        >
+        <a
+          href="{{ url_for('admin.knowledge') }}"
+          class="{{ 'active' if request.endpoint == 'admin.knowledge' }}"
+          ><span class="nav-icon">◎</span><span>Knowledge Base</span></a
+        >
+        <a
+          href="{{ url_for('admin.history') }}"
+          class="{{ 'active' if request.endpoint == 'admin.history' }}"
+          ><span class="nav-icon">↻</span><span>History</span></a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <a href="{{ url_for('index') }}" class="sidebar-link"
+          ><span class="nav-icon">↗</span><span>View Website</span></a
+        >
+        <form method="post" action="{{ url_for('auth.logout') }}" class="sidebar-logout-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="sidebar-link logout"><span class="nav-icon">⏻</span><span>Logout</span></button>
+        </form>
+      </div>
+    </aside>
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <button
+          class="icon-button"
+          id="sidebarToggle"
+          type="button"
+          aria-label="Toggle sidebar"
+        >
+          ☰
+        </button>
+        <div class="topbar-search" aria-hidden="true">
+          Smart Product Selection Expert System
+        </div>
+        <div class="topbar-profile">
+          <span class="profile-avatar"
+            >{{ session.get('username','A')[0]|upper }}</span
+          >
+          <div>
+            <strong>{{ session.get('username','Admin') }}</strong
+            ><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      {% else %}
+      <nav class="public-navbar navbar navbar-expand-lg">
+        <div class="container">
+          <a
+            class="navbar-brand d-flex align-items-center gap-2"
+            href="{{ url_for('index') }}"
+            ><span class="brand-mark small-mark">S</span
+            ><span>SPS_<strong>ES</strong></span></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#publicNav"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="publicNav">
+            <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <a
+                class="nav-link {{ 'active' if request.endpoint == 'recommendation.recommend' }}"
+                href="{{ url_for('recommendation.recommend') }}"
+                >Recommendations</a
+              >
+              <a
+                class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('products.') }}"
+                href="{{ url_for('products.list_products') }}"
+                >Products</a
+              >
+              <a class="nav-link" href="{{ url_for('index') }}#categories">Categories</a>
+              {% if session.get('role') == 'admin' %}<a
+                class="btn btn-nav ms-lg-2"
+                href="{{ url_for('admin.dashboard') }}"
+                >Admin Dashboard</a
+              >{% else %}<a
+                class="btn btn-nav ms-lg-2"
+                href="{{ url_for('auth.login') }}"
+                >Admin Login</a
+              >{% endif %}
+            </div>
+          </div>
+        </div>
+      </nav>
+      {% endif %}
+      <main class="{{ 'admin-content' if is_admin_shell else 'public-main' }}">
+        {% include "components/_notifications.html" ignore missing %} {% block content %}{%
+        endblock %}
+      </main>
+      {% if is_admin_shell %}
+    </div>
+    {% else %}
+    <footer class="public-footer">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between gap-2"
+      >
+        <span>SPS_ES &middot; Deterministic expert recommendations</span
+        ><span>University Demonstration System</span>
+      </div>
+    </footer>
+    {% endif %}
+    {% if not is_admin_shell and not (request.endpoint and request.endpoint.startswith('auth.')) %}
+    <div class="compare-tray" id="compareTray" hidden>
+      <div><strong id="compareTrayCount">0 products selected</strong><small>Select 2–3 items to compare specifications.</small></div>
+      <a class="btn btn-primary btn-sm" id="compareTrayLink" href="{{ url_for('recommendation.compare') }}">Compare</a>
+      <button type="button" class="compare-clear" id="compareClear">Clear</button>
+    </div>
+    {% endif %} {% endif %}
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5">Confirm action</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body" id="confirmModalMessage">
+            Are you sure you want to continue?
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel</button
+            ><button
+              type="button"
+              class="btn btn-danger"
+              id="confirmModalAction"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

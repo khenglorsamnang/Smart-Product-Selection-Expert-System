@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+{% block title %}Recommendation Details - SPS_ES{% endblock %}
+{% block content %}
+{% set snapshot = entry.result_data or {} %}
+{% set requirements = snapshot.get('requirements', {}) %}
+<div class="page-heading">
+  <div><a class="btn btn-link ps-0" href="{{ url_for('admin.history') }}">&larr; Recommendation history</a><h1>Recommendation details</h1><p>{{ entry.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ entry.category.name }}</p></div>
+</div>
+<section class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5">User requirements</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Purpose</dt><dd class="col-sm-9">{{ entry.purpose }}</dd>
+      <dt class="col-sm-3">Budget</dt><dd class="col-sm-9">USD {{ entry.budget_min or 0 }} – {{ entry.budget_max }}</dd>
+      <dt class="col-sm-3">Preferred brand</dt><dd class="col-sm-9">{{ entry.preferred_brand or 'Any' }}</dd>
+      <dt class="col-sm-3">Specifications</dt><dd class="col-sm-9">{{ requirements.get('required_specs', {}) or 'None specified' }}</dd>
+    </dl>
+  </div>
+</section>
+<section class="card table-card">
+  <div class="card-header px-3 py-3"><strong>Ranked results</strong></div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Product</th><th>Brand</th><th>Price</th><th>Score</th><th>Status</th><th>Explanation</th></tr></thead>
+      <tbody>
+      {% for result in snapshot.get('results', []) %}
+      <tr><td>{{ result.get('name', 'Product') }}</td><td>{{ result.get('brand', '-') }}</td><td>USD {{ '%.2f'|format(result.get('price', 0)) }}</td><td>{{ result.get('score', '-') }}</td><td>{{ result.get('status', '-') }}</td><td>
+        {% set explanation = result.get('explanation', {}) %}
+        <strong>{{ explanation.get('summary', 'No explanation snapshot is available.') }}</strong>
+        {% if explanation.get('satisfied') %}<ul class="mb-1 mt-2">{% for reason in explanation.get('satisfied') %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
+        {% if explanation.get('unsatisfied') %}<details><summary>Trade-offs</summary><ul class="mb-0 mt-2">{% for reason in explanation.get('unsatisfied') %}<li>{{ reason }}</li>{% endfor %}</ul></details>{% endif %}
+        {% if explanation.get('activated_rules') %}<details><summary>Activated rules</summary><ul class="mb-0 mt-2">{% for rule in explanation.get('activated_rules') %}<li>{{ rule }}</li>{% endfor %}</ul></details>{% endif %}
+      </td></tr>
+      {% else %}
+      <tr><td colspan="6"><div class="empty-state">This older history record stores product IDs only; no result details were captured.</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

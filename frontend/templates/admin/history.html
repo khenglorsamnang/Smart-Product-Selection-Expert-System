@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+{% block title %}Recommendation History - SPS_ES{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Recommendation History</h1><p>Review previous expert-system requests and requirements.</p></div></div>
+<form class="filter-bar">
+    <div class="row g-2">
+        <div class="col-md-3"><input class="form-control" name="q" value="{{ search }}" placeholder="Search purpose or brand"></div>
+        <div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if selected_category == category.id }}>{{ category.name }}</option>{% endfor %}</select></div>
+        <div class="col-md-2"><input class="form-control" type="date" name="date_from" value="{{ date_from }}"></div>
+        <div class="col-md-2"><input class="form-control" type="date" name="date_to" value="{{ date_to }}"></div>
+        <div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div>
+    </div>
+</form>
+<div class="card table-card"><div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>Date</th><th>Category</th><th>Budget</th><th>Purpose</th><th>Brand</th><th>Results</th><th></th></tr></thead>
+    <tbody>{% for entry in pagination.items %}
+    <tr><td>{{ entry.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ entry.category.name }}</td><td>USD {{ entry.budget_min|default(0, true) }} - {{ entry.budget_max }}</td><td><strong>{{ entry.purpose }}</strong></td><td>{{ entry.preferred_brand or 'Any' }}</td><td>{{ entry.result_data.get('results', [])|length if entry.result_data.get('results') else (entry.result_data.get('matching_ids', [])|length + entry.result_data.get('alternative_ids', [])|length) }} ranked</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.history_detail', history_id=entry.id) }}">View details</a></td></tr>
+    {% else %}<tr><td colspan="7"><div class="empty-state">No recommendation history matches these filters.</div></td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% if pagination.pages > 1 %}<nav class="mt-3"><ul class="pagination">{% for page in pagination.iter_pages() %}{% if page %}<li class="page-item {{ 'active' if page == pagination.page }}"><a class="page-link" href="?page={{ page }}&q={{ search }}&category={{ selected_category or '' }}&date_from={{ date_from }}&date_to={{ date_to }}">{{ page }}</a></li>{% endif %}{% endfor %}</ul></nav>{% endif %}
+{% endblock %}

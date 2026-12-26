@@ -1,0 +1,116 @@
+{% extends "layouts/base.html" %}
+{% block title %}Find a Product - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="recommendation-hero">
+        <div>
+            <span class="eyebrow">Product Advisor</span>
+            <h1>Find the right product</h1>
+            <p>Follow five short steps for a transparent, rule-based recommendation.</p>
+        </div>
+        <div class="brand-mark hero-icon">S</div>
+    </div>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post" class="wizard-shell">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="wizard-progress" aria-label="Recommendation progress">
+            <div class="wizard-step active"><span class="step-number">1</span>Category</div>
+            <div class="wizard-step"><span class="step-number">2</span>Budget</div>
+            <div class="wizard-step"><span class="step-number">3</span>Purpose</div>
+            <div class="wizard-step"><span class="step-number">4</span>Preferences</div>
+            <div class="wizard-step"><span class="step-number">5</span>Review</div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4 p-md-5">
+                <div class="wizard-panel active">
+                    <h2 class="h4 fw-bold mb-2">What are you looking for?</h2>
+                    <p class="text-secondary mb-4">Select a product category.</p>
+                    <div class="row g-3" id="categoryGrid">
+                        {% for category in categories %}
+                        <div class="col-md-4">
+                            <label class="category-card">
+                                <input type="radio" id="category_id_{{ category.id }}" name="category_id" value="{{ category.id }}" data-name="{{ category.name }}" required>
+                                <div class="category-symbol">{{ category.name[:3]|upper }}</div>
+                                <strong>{{ category.name }}</strong>
+                                <div class="text-secondary small mt-2">{{ category.description or 'Explore available products.' }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <select class="d-none" id="category_id" name="category_id_hidden" onchange="showSpecifications(this)">
+                        {% for category in categories %}<option value="{{ category.id }}" data-name="{{ category.name }}">{{ category.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div class="wizard-panel">
+                    <h2 class="h4 fw-bold mb-2">Set your budget</h2>
+                    <p class="text-secondary mb-4">Enter an optional minimum and your required maximum.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="budget_min">Minimum budget (USD)</label>
+                            <input class="form-control" id="budget_min" name="budget_min" type="number" min="0" step="0.01" placeholder="Optional">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="budget_max">Maximum budget (USD)</label>
+                            <input class="form-control" id="budget_max" name="budget_max" type="number" min="1" step="0.01" required placeholder="e.g. 1500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-panel">
+                    <h2 class="h4 fw-bold mb-2">How will you use it?</h2>
+                    <p class="text-secondary mb-4">Choose the purpose that matters most.</p>
+                    <div class="purpose-grid">
+                        {% for purpose in purposes %}
+                        <div class="choice-chip">
+                            <input type="radio" id="purpose_{{ loop.index }}" name="purpose" value="{{ purpose }}" required>
+                            <label for="purpose_{{ loop.index }}">{{ purpose }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="wizard-panel">
+                    <h2 class="h4 fw-bold mb-2">Preferences and specifications</h2>
+                    <p class="text-secondary mb-4">All fields except category, budget, and purpose are optional.</p>
+                    <div class="mb-4">
+                        <label class="form-label" for="preferred_brand">Preferred brand</label>
+                        <input class="form-control" id="preferred_brand" name="preferred_brand" list="brands" placeholder="Any brand">
+                        <datalist id="brands"><option value="Any"></datalist>
+                    </div>
+                    {% for category_name, fields in spec_fields.items() %}
+                    <div class="spec-section" data-category="{{ category_name }}" hidden>
+                        <div class="row g-3">
+                            {% for spec_name, label in fields %}
+                            <div class="col-md-4">
+                                <label class="form-label" for="spec_{{ spec_name }}">{{ label }}</label>
+                                <input class="form-control" id="spec_{{ spec_name }}" name="spec_{{ spec_name }}" placeholder="Optional" disabled>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="wizard-panel">
+                    <h2 class="h4 fw-bold mb-2">Review requirements</h2>
+                    <p class="text-secondary mb-4">Confirm your selections before running the expert system.</p>
+                    <div class="review-grid">
+                        <div class="review-item"><small>Category</small><strong id="reviewCategory">Not selected</strong></div>
+                        <div class="review-item"><small>Budget</small><strong id="reviewBudget">Not specified</strong></div>
+                        <div class="review-item"><small>Purpose</small><strong id="reviewPurpose">Not selected</strong></div>
+                        <div class="review-item"><small>Preferred brand</small><strong id="reviewBrand">Any brand</strong></div>
+                        <div class="review-item" style="grid-column:1/-1"><small>Required specifications</small><strong id="reviewSpecifications">No additional requirements</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center px-4 py-3">
+                <button class="btn btn-outline-secondary" type="button" data-wizard-back>Back</button>
+                <button class="btn btn-primary px-4" type="button" data-wizard-next>Continue</button>
+                <button class="btn btn-primary px-4 d-none" type="submit" id="wizardSubmit">Get Recommendations</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

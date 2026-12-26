@@ -1,0 +1,84 @@
+{% extends "layouts/base.html" %}
+{% block title %}Expert Rules - SPS_ES{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Expert Rules</h1>
+        <p>Manage recommendation rules, priorities, and availability.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('rules.rule_form') }}">+ Create Rule</a>
+</div>
+
+<div class="filter-bar rule-toolbar">
+    <div class="rule-count">
+        <strong>{{ rules|length }}</strong>
+        <span>{{ 'rule' if rules|length == 1 else 'rules' }} shown</span>
+    </div>
+    <form class="rule-category-filter">
+        <label class="form-label mb-0" for="ruleCategory">Category</label>
+        <select class="form-select" id="ruleCategory" name="category" onchange="this.form.submit()">
+            <option value="">All categories</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}" {{ 'selected' if selected_category == category.id }}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="card table-card">
+    <div class="table-responsive">
+        <table class="table rules-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Rule</th>
+                    <th scope="col">Category &amp; purpose</th>
+                    <th scope="col">Recommendation</th>
+                    <th scope="col">Weight</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rule in rules %}
+                <tr>
+                    <td data-label="Rule">
+                        <div class="rule-table-name">{{ rule.rule_name }}</div>
+                        <code class="rule-code">{{ rule.rule_code }}</code>
+                    </td>
+                    <td data-label="Category &amp; purpose">
+                        <span class="rule-category">{{ rule.category.name }}</span>
+                        <span class="rule-purpose">{{ rule.purpose or 'Any purpose' }}</span>
+                    </td>
+                    <td class="rule-conclusion" data-label="Recommendation">{{ rule.conclusion }}</td>
+                    <td data-label="Weight"><span class="rule-metric">{{ rule.weight }}</span></td>
+                    <td data-label="Priority"><span class="rule-metric">{{ rule.priority }}</span></td>
+                    <td data-label="Status">
+                        <span class="status-pill {{ 'inactive' if not rule.is_active }}">{{ 'Enabled' if rule.is_active else 'Disabled' }}</span>
+                    </td>
+                    <td data-label="Actions">
+                        <div class="rule-actions">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('rules.rule_form', rule_id=rule.id) }}">Edit</a>
+                            <form method="post" action="{{ url_for('rules.toggle_rule', rule_id=rule.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-secondary" type="submit">{{ 'Disable' if rule.is_active else 'Enable' }}</button>
+                            </form>
+                            <form id="deleteRule{{ rule.id }}" method="post" action="{{ url_for('rules.delete_rule', rule_id=rule.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            </form>
+                            <button class="btn btn-sm btn-outline-danger" type="button" data-confirm-form="#deleteRule{{ rule.id }}" data-confirm-message="Delete rule {{ rule.rule_code }}?">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">No expert rules match this category.</div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

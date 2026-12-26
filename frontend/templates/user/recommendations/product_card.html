@@ -1,0 +1,44 @@
+{% set product = item.product %}
+<article class="card product-result-card {{ 'best-match' if item.status == 'Matching' and loop is defined and loop.first }}">
+    <div class="product-image-frame">
+        <img
+            class="product-result-image js-fallback-image"
+            src="{{ product.image_url or url_for('static', filename='images/placeholder.svg') }}"
+            data-fallback-src="{{ url_for('static', filename='images/placeholder.svg') }}"
+            alt="{{ product.name }} product image"
+            loading="lazy"
+            decoding="async">
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            {% if item.status == 'Matching' %}
+            <span class="match-status">{{ 'Best Match' if loop is defined and loop.first else 'Matching' }}</span>
+            {% else %}
+            <span class="match-status alternative-status">Alternative</span>
+            {% endif %}
+            <div class="score-ring" style="--score: {{ item.score }}"><strong>{{ item.score|round|int }}</strong></div>
+        </div>
+        <h3 class="h5 fw-bold mt-3 mb-1">{{ product.name }}</h3>
+        <p class="product-result-meta mb-2">{{ product.brand }} <span aria-hidden="true">·</span> {{ product.category.name }}</p>
+        <div class="product-result-price mb-3">USD {{ "%.2f"|format(product.price) }}</div>
+        <ul class="product-specs">
+            {% for spec in product.specifications[:4] %}
+            <li><strong>{{ spec.spec_name }}</strong>{{ spec.spec_value or spec.numeric_value }}</li>
+            {% endfor %}
+        </ul>
+        <div class="product-result-actions d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary flex-grow-1" type="button" data-bs-toggle="collapse" data-bs-target="#explanation-{{ product.id }}">Why this result</button>
+            <button class="btn btn-sm btn-outline-secondary compare-toggle" type="button" data-compare-product="{{ product.id }}">Compare</button>
+        </div>
+        <div class="collapse mt-3" id="explanation-{{ product.id }}">
+            <div class="small">
+                <strong>Satisfied requirements</strong>
+                <ul class="mt-2">{% for reason in item.satisfied %}<li>{{ reason }}</li>{% endfor %}</ul>
+                <strong>Unsatisfied requirements</strong>
+                <ul class="mt-2">{% if item.unsatisfied %}{% for reason in item.unsatisfied %}<li>{{ reason }}</li>{% endfor %}{% else %}<li>None</li>{% endif %}</ul>
+                <strong>Activated rules</strong>
+                <ul class="mt-2">{% for rule in item.activated %}<li>{{ rule }}</li>{% endfor %}</ul>
+            </div>
+        </div>
+    </div>
+</article>

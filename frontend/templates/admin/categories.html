@@ -1,0 +1,48 @@
+{% extends "layouts/base.html" %}
+{% block title %}Categories - SPS_ES{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><h1>Categories</h1><p>Organize products and expert-system knowledge.</p></div>
+</div>
+<form method="post" class="card mb-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4"><label class="form-label">Category name</label><input class="form-control" name="name" required></div>
+            <div class="col-md-6"><label class="form-label">Description</label><input class="form-control" name="description"></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100">Add Category</button></div>
+        </div>
+    </div>
+</form>
+<div class="row g-3">
+    {% for category in categories %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div class="category-symbol">{{ category.name[:3]|upper }}</div>
+                    <span class="status-pill {{ 'inactive' if not category.is_active }}">{{ 'Active' if category.is_active else 'Inactive' }}</span>
+                </div>
+                <h2 class="h5 fw-bold">{{ category.name }}</h2>
+                <p class="text-secondary">{{ category.description or 'No description provided.' }}</p>
+                <div class="d-flex gap-3 mb-3 small text-secondary"><span><strong class="text-dark">{{ category.products|length }}</strong> products</span><span><strong class="text-dark">{{ category.expert_rules|length }}</strong> rules</span></div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#editCategory{{ category.id }}">Edit</button>
+                    <form id="deleteCategory{{ category.id }}" method="post" action="{{ url_for('categories.delete_category', category_id=category.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-confirm-form="#deleteCategory{{ category.id }}" data-confirm-message="Delete {{ category.name }}? Deletion is blocked while products or rules are linked to it.">Delete</button>
+                </div>
+                <div class="collapse mt-3" id="editCategory{{ category.id }}">
+                    <form method="post" action="{{ url_for('categories.edit_category', category_id=category.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input class="form-control mb-2" name="name" value="{{ category.name }}" required>
+                        <textarea class="form-control mb-2" name="description" rows="2">{{ category.description or '' }}</textarea>
+                        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="is_active" id="active{{ category.id }}" {{ 'checked' if category.is_active }}><label class="form-check-label" for="active{{ category.id }}">Active</label></div>
+                        <button class="btn btn-sm btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}<div class="col-12"><div class="card empty-state">No categories have been created.</div></div>{% endfor %}
+</div>
+{% endblock %}

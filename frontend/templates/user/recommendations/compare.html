@@ -1,0 +1,36 @@
+{% extends "layouts/base.html" %}
+{% block title %}Compare Products - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-heading">
+        <div><span class="eyebrow">Side-by-side</span><h1>Product Comparison</h1><p>Compare specification differences and price.</p></div>
+        <a class="btn btn-outline-primary" href="{{ url_for('recommendation.recommend') }}">New Recommendation</a>
+    </div>
+    {% if products|length >= 2 %}
+    <div class="card table-card">
+        <div class="table-responsive">
+            <table class="table comparison-table mb-0">
+                <thead><tr><th>Specification</th>{% for product in products %}<th><strong>{{ product.name }}</strong><div class="text-secondary">{{ product.brand }}</div></th>{% endfor %}</tr></thead>
+                <tbody>
+                <tr><th>Price</th>{% set lowest = products|map(attribute='price')|min %}{% for product in products %}<td class="{{ 'best-price' if product.price == lowest }}">USD {{ "%.2f"|format(product.price) }}</td>{% endfor %}</tr>
+                {% set names = [] %}
+                {% for product in products %}{% for spec in product.specifications %}{% if spec.spec_name not in names %}{% set _ = names.append(spec.spec_name) %}{% endif %}{% endfor %}{% endfor %}
+                {% for name in names %}
+                <tr>
+                    <th>{{ name }}</th>
+                    {% for product in products %}
+                    {% set ns = namespace(value='-', numeric=false) %}
+                    {% for spec in product.specifications %}{% if spec.spec_name == name %}{% set ns.value = spec.numeric_value if spec.numeric_value is not none else (spec.spec_value or '-') %}{% set ns.numeric = spec.numeric_value is not none %}{% endif %}{% endfor %}
+                    <td class="{{ 'different' if ns.numeric }}">{{ ns.value }}{% if ns.numeric %}{% for spec in product.specifications %}{% if spec.spec_name == name and spec.unit %} {{ spec.unit }}{% endif %}{% endfor %}{% endif %}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="card"><div class="empty-state"><strong>Select at least two products</strong><p class="mb-3">Choose products from recommendation cards or the product catalog.</p><a class="btn btn-primary" href="{{ url_for('products.list_products') }}">Browse Products</a></div></div>
+    {% endif %}
+</div>
+{% endblock %}

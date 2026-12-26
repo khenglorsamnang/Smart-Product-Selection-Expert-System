@@ -1,0 +1,317 @@
+[
+  {
+    "id": 1,
+    "category_id": 1,
+    "rule_code": "LAP-STUDY",
+    "rule_name": "Study suitability rule",
+    "purpose": "Study",
+    "condition_config": {
+      "purpose": "Study"
+    },
+    "conclusion": "Recommend products suitable for Study",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.753278"
+  },
+  {
+    "id": 2,
+    "category_id": 1,
+    "rule_code": "LAP-OFFICE",
+    "rule_name": "Office suitability rule",
+    "purpose": "Office",
+    "condition_config": {
+      "purpose": "Office"
+    },
+    "conclusion": "Recommend products suitable for Office",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.754238"
+  },
+  {
+    "id": 3,
+    "category_id": 1,
+    "rule_code": "LAP-PROGRAMMING",
+    "rule_name": "Programming suitability rule",
+    "purpose": "Programming",
+    "condition_config": {
+      "purpose": "Programming"
+    },
+    "conclusion": "Recommend products suitable for Programming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.754822"
+  },
+  {
+    "id": 4,
+    "category_id": 1,
+    "rule_code": "LAP-GAMING",
+    "rule_name": "Gaming suitability rule",
+    "purpose": "Gaming",
+    "condition_config": {
+      "purpose": "Gaming"
+    },
+    "conclusion": "Recommend products suitable for Gaming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.755366"
+  },
+  {
+    "id": 5,
+    "category_id": 1,
+    "rule_code": "LAP-BUSINESS",
+    "rule_name": "Business suitability rule",
+    "purpose": "Business",
+    "condition_config": {
+      "purpose": "Business"
+    },
+    "conclusion": "Recommend products suitable for Business",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.756016"
+  },
+  {
+    "id": 6,
+    "category_id": 1,
+    "rule_code": "LAP-ENTERTAINMENT",
+    "rule_name": "Entertainment suitability rule",
+    "purpose": "Entertainment",
+    "condition_config": {
+      "purpose": "Entertainment"
+    },
+    "conclusion": "Recommend products suitable for Entertainment",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.756727"
+  },
+  {
+    "id": 7,
+    "category_id": 1,
+    "rule_code": "LAP-GENERAL-USE",
+    "rule_name": "General Use suitability rule",
+    "purpose": "General Use",
+    "condition_config": {
+      "purpose": "General Use"
+    },
+    "conclusion": "Recommend products suitable for General Use",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.757520"
+  },
+  {
+    "id": 8,
+    "category_id": 2,
+    "rule_code": "SMA-STUDY",
+    "rule_name": "Study suitability rule",
+    "purpose": "Study",
+    "condition_config": {
+      "purpose": "Study"
+    },
+    "conclusion": "Recommend products suitable for Study",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.758199"
+  },
+  {
+    "id": 9,
+    "category_id": 2,
+    "rule_code": "SMA-OFFICE",
+    "rule_name": "Office suitability rule",
+    "purpose": "Office",
+    "condition_config": {
+      "purpose": "Office"
+    },
+    "conclusion": "Recommend products suitable for Office",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.758743"
+  },
+  {
+    "id": 10,
+    "category_id": 2,
+    "rule_code": "SMA-PROGRAMMING",
+    "rule_name": "Programming suitability rule",
+    "purpose": "Programming",
+    "condition_config": {
+      "purpose": "Programming"
+    },
+    "conclusion": "Recommend products suitable for Programming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.759266"
+  },
+  {
+    "id": 11,
+    "category_id": 2,
+    "rule_code": "SMA-GAMING",
+    "rule_name": "Gaming suitability rule",
+    "purpose": "Gaming",
+    "condition_config": {
+      "purpose": "Gaming"
+    },
+    "conclusion": "Recommend products suitable for Gaming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.759815"
+  },
+  {
+    "id": 12,
+    "category_id": 2,
+    "rule_code": "SMA-BUSINESS",
+    "rule_name": "Business suitability rule",
+    "purpose": "Business",
+    "condition_config": {
+      "purpose": "Business"
+    },
+    "conclusion": "Recommend products suitable for Business",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.760345"
+  },
+  {
+    "id": 13,
+    "category_id": 2,
+    "rule_code": "SMA-ENTERTAINMENT",
+    "rule_name": "Entertainment suitability rule",
+    "purpose": "Entertainment",
+    "condition_config": {
+      "purpose": "Entertainment"
+    },
+    "conclusion": "Recommend products suitable for Entertainment",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.760857"
+  },
+  {
+    "id": 14,
+    "category_id": 2,
+    "rule_code": "SMA-GENERAL-USE",
+    "rule_name": "General Use suitability rule",
+    "purpose": "General Use",
+    "condition_config": {
+      "purpose": "General Use"
+    },
+    "conclusion": "Recommend products suitable for General Use",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.761341"
+  },
+  {
+    "id": 15,
+    "category_id": 3,
+    "rule_code": "HEA-STUDY",
+    "rule_name": "Study suitability rule",
+    "purpose": "Study",
+    "condition_config": {
+      "purpose": "Study"
+    },
+    "conclusion": "Recommend products suitable for Study",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.761847"
+  },
+  {
+    "id": 16,
+    "category_id": 3,
+    "rule_code": "HEA-OFFICE",
+    "rule_name": "Office suitability rule",
+    "purpose": "Office",
+    "condition_config": {
+      "purpose": "Office"
+    },
+    "conclusion": "Recommend products suitable for Office",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.762372"
+  },
+  {
+    "id": 17,
+    "category_id": 3,
+    "rule_code": "HEA-PROGRAMMING",
+    "rule_name": "Programming suitability rule",
+    "purpose": "Programming",
+    "condition_config": {
+      "purpose": "Programming"
+    },
+    "conclusion": "Recommend products suitable for Programming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.762978"
+  },
+  {
+    "id": 18,
+    "category_id": 3,
+    "rule_code": "HEA-GAMING",
+    "rule_name": "Gaming suitability rule",
+    "purpose": "Gaming",
+    "condition_config": {
+      "purpose": "Gaming"
+    },
+    "conclusion": "Recommend products suitable for Gaming",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.763851"
+  },
+  {
+    "id": 19,
+    "category_id": 3,
+    "rule_code": "HEA-BUSINESS",
+    "rule_name": "Business suitability rule",
+    "purpose": "Business",
+    "condition_config": {
+      "purpose": "Business"
+    },
+    "conclusion": "Recommend products suitable for Business",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.764828"
+  },
+  {
+    "id": 20,
+    "category_id": 3,
+    "rule_code": "HEA-ENTERTAINMENT",
+    "rule_name": "Entertainment suitability rule",
+    "purpose": "Entertainment",
+    "condition_config": {
+      "purpose": "Entertainment"
+    },
+    "conclusion": "Recommend products suitable for Entertainment",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.765677"
+  },
+  {
+    "id": 21,
+    "category_id": 3,
+    "rule_code": "HEA-GENERAL-USE",
+    "rule_name": "General Use suitability rule",
+    "purpose": "General Use",
+    "condition_config": {
+      "purpose": "General Use"
+    },
+    "conclusion": "Recommend products suitable for General Use",
+    "weight": 30,
+    "priority": 100,
+    "is_active": 1,
+    "created_at": "2026-12-08 02:15:36.766418"
+  }
+]

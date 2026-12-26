@@ -1,6 +1,7 @@
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.venv/
-venv/
 .env
+backend/instance/*.db
+!backend/instance/sps_es.pre-restructure.db

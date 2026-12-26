@@ -1,0 +1,163 @@
+{% extends "layouts/base.html" %} {% block title %}Dashboard - SPS_ES{% endblock
+%} {% block content %}
+<div class="page-heading">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Welcome back. Here is your expert-system overview.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.product_form') }}"
+    >+ Add Product</a
+  >
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div>
+        <div class="stat-value">{{ stats.products }}</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat-icon">▦</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div>
+        <div class="stat-value">{{ stats.categories }}</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-icon">◇</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div>
+        <div class="stat-value">{{ stats.rules }}</div>
+        <div class="stat-label">Expert Rules</div>
+      </div>
+      <div class="stat-icon">≋</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div>
+        <div class="stat-value">{{ stats.requests }}</div>
+        <div class="stat-label">Recommendations</div>
+      </div>
+      <div class="stat-icon">↗</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12">
+    <section class="card table-card p-3" aria-labelledby="activityTitle">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <strong id="activityTitle">Recommendation activity by category</strong>
+        <span class="text-secondary small">All saved requests</span>
+      </div>
+      {% for category_name, count in activity_rows %}
+      <div class="activity-row">
+        <span>{{ category_name }}</span>
+        <div class="activity-track" role="img" aria-label="{{ count }} recommendation requests">
+          <span style="width: {{ (count * 100 / max_activity)|round|int if max_activity else 0 }}%"></span>
+        </div>
+        <strong>{{ count }}</strong>
+      </div>
+      {% else %}
+      <div class="empty-state py-3">No recommendation activity has been recorded.</div>
+      {% endfor %}
+    </section>
+  </div>
+  <div class="col-xl-7">
+    <div class="card table-card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center px-3 py-3"
+      >
+        <strong>Recent Products</strong>
+        <a
+          class="btn btn-sm btn-outline-primary"
+          href="{{ url_for('admin.products') }}"
+          >View all</a
+        >
+      </div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in recent_products %}
+            <tr>
+              <td>
+                <strong>{{ product.name }}</strong>
+                <div class="text-secondary small">{{ product.brand }}</div>
+              </td>
+              <td>{{ product.category.name }}</td>
+              <td>USD {{ "%.2f"|format(product.price) }}</td>
+              <td>
+                <span
+                  class="status-pill {{ 'inactive' if not product.is_active }}"
+                  >{{ 'Active' if product.is_active else 'Inactive' }}</span
+                >
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4">
+                <div class="empty-state">No products have been created.</div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="card table-card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center px-3 py-3"
+      >
+        <strong>Recent Recommendations</strong>
+        <a
+          class="btn btn-sm btn-outline-primary"
+          href="{{ url_for('admin.history') }}"
+          >View all</a
+        >
+      </div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>Purpose</th>
+              <th>Category</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in recent_history %}
+            <tr>
+              <td><a href="{{ url_for('admin.history_detail', history_id=entry.id) }}"><strong>{{ entry.purpose }}</strong></a></td>
+              <td>{{ entry.category.name }}</td>
+              <td>{{ entry.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3">
+                <div class="empty-state">No recommendation requests yet.</div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

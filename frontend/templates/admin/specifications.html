@@ -1,0 +1,23 @@
+{% extends "layouts/base.html" %}
+{% block title %}Specifications - SPS_ES{% endblock %}
+{% block content %}
+<a class="btn btn-link ps-0" href="{{ url_for('admin.products') }}">&larr; Products</a>
+<div class="page-heading"><div><h1>{{ product.name }} Specifications</h1><p>Manage normalized values used by the inference engine.</p></div></div>
+<form method="post" class="card shadow-sm mb-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body row g-2">
+        <div class="col-md-3"><input class="form-control" name="spec_name" placeholder="Spec name" required></div>
+        <div class="col-md-3"><input class="form-control" name="spec_value" placeholder="Display value"></div>
+        <div class="col-md-2"><input class="form-control" name="numeric_value" type="number" step="any" placeholder="Numeric"></div>
+        <div class="col-md-2"><input class="form-control" name="unit" placeholder="Unit"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
+    </div>
+</form>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Name</th><th>Value</th><th>Numeric</th><th>Unit</th><th></th></tr></thead>
+    <tbody>{% for spec in product.specifications %}
+    <tr><td>{{ spec.spec_name }}</td><td>{{ spec.spec_value or '-' }}</td><td>{{ spec.numeric_value if spec.numeric_value is not none else '-' }}</td><td>{{ spec.unit or '-' }}</td>
+    <td><form method="post" action="{{ url_for('admin.delete_specification', spec_id=spec.id) }}" onsubmit="return confirm('Delete this specification?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+    {% endfor %}</tbody>
+</table>
+{% endblock %}

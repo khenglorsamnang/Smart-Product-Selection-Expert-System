@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+{% block title %}Recommendation Results - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="results-summary">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+                <span class="eyebrow text-warning">Recommendation report</span>
+                <h1 class="h3 mt-2 mb-0">{{ category.name }} results</h1>
+                <p>{{ purpose }} &middot; USD {{ budget_min or 0 }}-{{ budget_max }} &middot; {{ preferred_brand }}</p>
+            </div>
+            <a class="btn btn-light" href="{{ url_for('recommendation.recommend') }}">New Search</a>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Matching Products <span class="count-badge">{{ matching|length }}</span></h2>
+    </div>
+    {% if matching %}
+    <div class="row g-3 mb-4">
+        {% for item in matching %}
+        <div class="col-md-6 col-xl-4">{% include "user/recommendations/product_card.html" %}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card"><div class="empty-state"><strong>No exact matches found</strong><p class="mb-0 mt-2">The products below are alternatives that may require trade-offs.</p></div></div>
+    {% endif %}
+
+    <div class="section-heading">
+        <h2>Alternative Products <span class="count-badge">{{ alternatives|length }}</span></h2>
+    </div>
+    {% if alternatives %}
+    <div class="row g-3">
+        {% for item in alternatives %}
+        <div class="col-md-6 col-xl-4">{% include "user/recommendations/product_card.html" %}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card"><div class="empty-state"><strong>No alternatives available</strong></div></div>
+    {% endif %}
+</div>
+{% endblock %}

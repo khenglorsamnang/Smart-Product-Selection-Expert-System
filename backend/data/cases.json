@@ -1,0 +1,899 @@
+[
+  {
+    "id": 1,
+    "category_id": 1,
+    "budget_min": 400.0,
+    "budget_max": 1000.0,
+    "purpose": "Gaming",
+    "preferred_brand": "DemoTech",
+    "result_data": {
+      "matching_ids": [
+        1,
+        3
+      ],
+      "alternative_ids": [
+        2
+      ]
+    },
+    "created_at": "2026-12-08 02:19:40.101969"
+  },
+  {
+    "id": 2,
+    "category_id": 3,
+    "budget_min": 1000.0,
+    "budget_max": 1000.0,
+    "purpose": "Programming",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [],
+      "alternative_ids": [
+        7,
+        9,
+        8
+      ]
+    },
+    "created_at": "2026-12-08 03:16:57.189414"
+  },
+  {
+    "id": 3,
+    "category_id": 1,
+    "budget_min": 1000.0,
+    "budget_max": 1500.0,
+    "purpose": "Programming",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [
+        2
+      ],
+      "alternative_ids": [
+        1,
+        3
+      ]
+    },
+    "created_at": "2026-12-08 03:47:07.560066"
+  },
+  {
+    "id": 4,
+    "category_id": 1,
+    "budget_min": 100.0,
+    "budget_max": 1000.0,
+    "purpose": "Office",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [
+        1,
+        3
+      ],
+      "alternative_ids": [
+        2
+      ]
+    },
+    "created_at": "2026-12-08 04:38:22.365704"
+  },
+  {
+    "id": 5,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 1000.0,
+    "purpose": "Study",
+    "preferred_brand": "Apple",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": []
+    },
+    "created_at": "2026-12-08 04:39:21.437222"
+  },
+  {
+    "id": 6,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 1500.0,
+    "purpose": "Study",
+    "preferred_brand": "Apple",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": []
+    },
+    "created_at": "2026-12-08 04:48:19.644001"
+  },
+  {
+    "id": 7,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 1500.0,
+    "purpose": "Study",
+    "preferred_brand": "Apple",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": []
+    },
+    "created_at": "2026-12-08 04:53:07.517215"
+  },
+  {
+    "id": 8,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 700.0,
+    "purpose": "Study",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": []
+    },
+    "created_at": "2026-12-08 04:53:29.208817"
+  },
+  {
+    "id": 9,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 700.0,
+    "purpose": "Study",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": [],
+      "requirements": {
+        "budget_min": 100.0,
+        "budget_max": 700.0,
+        "purpose": "Study",
+        "preferred_brand": "Any",
+        "required_specs": {}
+      },
+      "results": [
+        {
+          "product_id": 5,
+          "name": "iPhone 14",
+          "brand": "Apple",
+          "price": 349.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "iPhone 14 is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 4,
+          "name": "iPhone 16 Plus",
+          "brand": "Apple",
+          "price": 700.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "iPhone 16 Plus is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 6,
+          "name": "North One",
+          "brand": "Northstar",
+          "price": 699.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "North One is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 10,
+          "name": "Nova 8X",
+          "brand": "Nova",
+          "price": 549.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "Nova 8X is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 11,
+          "name": "Nova Lite",
+          "brand": "Nova",
+          "price": 349.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "Nova Lite is a matching product with a deterministic suitability score of 70.0."
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-08 04:54:24.728322"
+  },
+  {
+    "id": 10,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 700.0,
+    "purpose": "Office",
+    "preferred_brand": "Apple",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": [],
+      "requirements": {
+        "budget_min": 100.0,
+        "budget_max": 700.0,
+        "purpose": "Office",
+        "preferred_brand": "Apple",
+        "required_specs": {}
+      },
+      "results": [
+        {
+          "product_id": 5,
+          "name": "iPhone 14",
+          "brand": "Apple",
+          "price": 349.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: matches Apple"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Office"
+            ],
+            "activated_rules": [
+              "Purpose rule: Office",
+              "R4: preferred brand match",
+              "SMA-OFFICE: Office suitability rule — Recommend products suitable for Office"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Office requirement",
+              "Storage does not meet the Office requirement"
+            ],
+            "summary": "iPhone 14 is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 4,
+          "name": "iPhone 16 Plus",
+          "brand": "Apple",
+          "price": 700.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: matches Apple"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Office"
+            ],
+            "activated_rules": [
+              "Purpose rule: Office",
+              "R4: preferred brand match",
+              "SMA-OFFICE: Office suitability rule — Recommend products suitable for Office"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Office requirement",
+              "Storage does not meet the Office requirement"
+            ],
+            "summary": "iPhone 16 Plus is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 6,
+          "name": "North One",
+          "brand": "Northstar",
+          "price": 699.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Office",
+              "Brand preference: preferred Apple, found Northstar"
+            ],
+            "activated_rules": [
+              "Purpose rule: Office",
+              "SMA-OFFICE: Office suitability rule — Recommend products suitable for Office"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Office requirement",
+              "Storage does not meet the Office requirement"
+            ],
+            "summary": "North One is a matching product with a deterministic suitability score of 60.0."
+          }
+        },
+        {
+          "product_id": 10,
+          "name": "Nova 8X",
+          "brand": "Nova",
+          "price": 549.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Office",
+              "Brand preference: preferred Apple, found Nova"
+            ],
+            "activated_rules": [
+              "Purpose rule: Office",
+              "SMA-OFFICE: Office suitability rule — Recommend products suitable for Office"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Office requirement",
+              "Storage does not meet the Office requirement"
+            ],
+            "summary": "Nova 8X is a matching product with a deterministic suitability score of 60.0."
+          }
+        },
+        {
+          "product_id": 11,
+          "name": "Nova Lite",
+          "brand": "Nova",
+          "price": 349.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Office",
+              "Brand preference: preferred Apple, found Nova"
+            ],
+            "activated_rules": [
+              "Purpose rule: Office",
+              "SMA-OFFICE: Office suitability rule — Recommend products suitable for Office"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Office requirement",
+              "Storage does not meet the Office requirement"
+            ],
+            "summary": "Nova Lite is a matching product with a deterministic suitability score of 60.0."
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-08 05:48:34.692637"
+  },
+  {
+    "id": 11,
+    "category_id": 2,
+    "budget_min": 100.0,
+    "budget_max": 700.0,
+    "purpose": "Study",
+    "preferred_brand": "Apple",
+    "result_data": {
+      "matching_ids": [
+        5,
+        4,
+        6,
+        10,
+        11
+      ],
+      "alternative_ids": [],
+      "requirements": {
+        "budget_min": 100.0,
+        "budget_max": 700.0,
+        "purpose": "Study",
+        "preferred_brand": "Apple",
+        "required_specs": {}
+      },
+      "results": [
+        {
+          "product_id": 5,
+          "name": "iPhone 14",
+          "brand": "Apple",
+          "price": 349.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: matches Apple"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "R4: preferred brand match",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "iPhone 14 is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 4,
+          "name": "iPhone 16 Plus",
+          "brand": "Apple",
+          "price": 700.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: matches Apple"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "R4: preferred brand match",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "iPhone 16 Plus is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 6,
+          "name": "North One",
+          "brand": "Northstar",
+          "price": 699.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study",
+              "Brand preference: preferred Apple, found Northstar"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "North One is a matching product with a deterministic suitability score of 60.0."
+          }
+        },
+        {
+          "product_id": 10,
+          "name": "Nova 8X",
+          "brand": "Nova",
+          "price": 549.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study",
+              "Brand preference: preferred Apple, found Nova"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "Nova 8X is a matching product with a deterministic suitability score of 60.0."
+          }
+        },
+        {
+          "product_id": 11,
+          "name": "Nova Lite",
+          "brand": "Nova",
+          "price": 349.0,
+          "score": 60.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 60.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study",
+              "Brand preference: preferred Apple, found Nova"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "SMA-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Capacity does not meet the Study requirement"
+            ],
+            "summary": "Nova Lite is a matching product with a deterministic suitability score of 60.0."
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-08 07:02:11.605602"
+  },
+  {
+    "id": 12,
+    "category_id": 1,
+    "budget_min": 100.0,
+    "budget_max": 1000.0,
+    "purpose": "Study",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [
+        1,
+        3
+      ],
+      "alternative_ids": [
+        2
+      ],
+      "requirements": {
+        "budget_min": 100.0,
+        "budget_max": 1000.0,
+        "purpose": "Study",
+        "preferred_brand": "Any",
+        "required_specs": {}
+      },
+      "results": [
+        {
+          "product_id": 1,
+          "name": "DemoBook Air 14",
+          "brand": "DemoTech",
+          "price": 899.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoBook Air 14 is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 3,
+          "name": "DemoOffice 13",
+          "brand": "Northstar",
+          "price": 749.0,
+          "score": 70.0,
+          "status": "Matching",
+          "explanation": {
+            "status": "Matching",
+            "score": 70.0,
+            "satisfied": [
+              "Budget: within the selected budget range",
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoOffice 13 is a matching product with a deterministic suitability score of 70.0."
+          }
+        },
+        {
+          "product_id": 2,
+          "name": "DemoForge Gaming 15",
+          "brand": "DemoForge",
+          "price": 1299.0,
+          "score": 40.0,
+          "status": "Alternative",
+          "explanation": {
+            "status": "Alternative",
+            "score": 40.0,
+            "satisfied": [
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Budget: exceeds or falls outside the selected budget range",
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoForge Gaming 15 is a alternative product with a deterministic suitability score of 40.0."
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-08 10:58:29.366339"
+  },
+  {
+    "id": 13,
+    "category_id": 1,
+    "budget_min": 100.0,
+    "budget_max": 700.0,
+    "purpose": "Study",
+    "preferred_brand": "Any",
+    "result_data": {
+      "matching_ids": [],
+      "alternative_ids": [
+        1,
+        2,
+        3
+      ],
+      "requirements": {
+        "budget_min": 100.0,
+        "budget_max": 700.0,
+        "purpose": "Study",
+        "preferred_brand": "Any",
+        "required_specs": {}
+      },
+      "results": [
+        {
+          "product_id": 1,
+          "name": "DemoBook Air 14",
+          "brand": "DemoTech",
+          "price": 899.0,
+          "score": 40.0,
+          "status": "Alternative",
+          "explanation": {
+            "status": "Alternative",
+            "score": 40.0,
+            "satisfied": [
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Budget: exceeds or falls outside the selected budget range",
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoBook Air 14 is a alternative product with a deterministic suitability score of 40.0."
+          }
+        },
+        {
+          "product_id": 2,
+          "name": "DemoForge Gaming 15",
+          "brand": "DemoForge",
+          "price": 1299.0,
+          "score": 40.0,
+          "status": "Alternative",
+          "explanation": {
+            "status": "Alternative",
+            "score": 40.0,
+            "satisfied": [
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Budget: exceeds or falls outside the selected budget range",
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoForge Gaming 15 is a alternative product with a deterministic suitability score of 40.0."
+          }
+        },
+        {
+          "product_id": 3,
+          "name": "DemoOffice 13",
+          "brand": "Northstar",
+          "price": 749.0,
+          "score": 40.0,
+          "status": "Alternative",
+          "explanation": {
+            "status": "Alternative",
+            "score": 40.0,
+            "satisfied": [
+              "Required specifications: no additional specifications selected",
+              "Brand preference: no restriction"
+            ],
+            "unsatisfied": [
+              "Budget: exceeds or falls outside the selected budget range",
+              "Purpose: partially suitable for Study"
+            ],
+            "activated_rules": [
+              "Purpose rule: Study",
+              "LAP-STUDY: Study suitability rule — Recommend products suitable for Study"
+            ],
+            "purpose_details": [
+              "RAM does not meet the Study requirement",
+              "Battery Life does not meet the Study requirement"
+            ],
+            "summary": "DemoOffice 13 is a alternative product with a deterministic suitability score of 40.0."
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-21 06:42:09.526126"
+  }
+]

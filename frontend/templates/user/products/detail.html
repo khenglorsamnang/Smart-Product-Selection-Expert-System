@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ product.name }} - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+    <a class="btn btn-link ps-0 mb-2" href="{{ url_for('products.list_products') }}">&larr; Back to products</a>
+    <div class="card">
+        <div class="card-body p-4 p-md-5">
+            <span class="status-pill">{{ product.category.name }}</span>
+            <h1 class="h3 fw-bold mt-3">{{ product.name }}</h1>
+            <p class="text-secondary">{{ product.brand }} &middot; <strong class="text-dark">USD {{ "%.2f"|format(product.price) }}</strong></p>
+            <p>{{ product.description }}</p>
+            <h2 class="h5 mt-4">Specifications</h2>
+            <div class="table-responsive">
+                <table class="table">
+                    {% for spec in product.specifications %}
+                    <tr><th>{{ spec.spec_name }}</th><td>{{ spec.spec_value or spec.numeric_value }} {{ spec.unit or '' }}</td></tr>
+                    {% else %}<tr><td colspan="2" class="text-secondary">No specifications recorded.</td></tr>{% endfor %}
+                </table>
+            </div>
+            <button class="btn btn-primary compare-toggle" type="button" data-compare-product="{{ product.id }}">Add to comparison</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

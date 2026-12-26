@@ -1,0 +1,55 @@
+from backend.app.models import Product, ExpertRule, RecommendationHistory
+from backend.app.expert_system.recommendation import recommend
+from backend.app.extensions import db
+from backend.app.expert_system.explanation import build_explanation
+
+
+def get_recommendations(category, budget_min, budget_max, purpose, preferred_brand, required_specs):
+    products = Product.query.filter_by(category_id=category.id, is_active=True).all()
+    rules = ExpertRule.query.filter_by(category_id=category.id).all()
+    requirements = {
+        "category": category,
+        "budget_min": budget_min,
+        "budget_max": budget_max,
+        "purpose": purpose,
+        "preferred_brand": preferred_brand,
+        "required_specs": required_specs,
+    }
+    output = recommend(products, rules, requirements)
+    for group in ("matching", "alternatives"):
+        for result in output[group]:
+            result["explanation"] = build_explanation(result)
+
+    history = RecommendationHistory(
+        category_id=category.id,
+        budget_min=budget_min,
+        budget_max=budget_max,
+        purpose=purpose,
+        preferred_brand=preferred_brand,
+        result_data={
+            "matching_ids": [r["product"].id for r in output["matching"]],
+            "alternative_ids": [r["product"].id for r in output["alternatives"]],
+            "requirements": {
+                "budget_min": budget_min,
+                "budget_max": budget_max,
+                "purpose": purpose,
+                "preferred_brand": preferred_brand,
+                "required_specs": required_specs,
+            },
+            "results": [
+                {
+                    "product_id": result["product"].id,
+                    "name": result["product"].name,
+                    "brand": result["product"].brand,
+                    "price": result["product"].price,
+                    "score": result["score"],
+                    "status": result["status"],
+                    "explanation": result["explanation"],
+                }
+                for result in output["all"]
+            ],
+        },
+    )
+    db.session.add(history)
+    db.session.commit()
+    return output

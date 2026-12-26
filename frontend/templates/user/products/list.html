@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+{% block title %}Products - SPS_ES{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-heading">
+        <div><span class="eyebrow">Catalog</span><h1>Explore Products</h1><p>Browse demonstration products used by the expert system.</p></div>
+    </div>
+    <form class="filter-bar">
+        <div class="row g-2">
+            <div class="col-md-4"><select class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if selected_category == category.id }}>{{ category.name }}</option>{% endfor %}</select></div>
+            <div class="col-md-6"><input class="form-control" name="brand" value="{{ selected_brand }}" placeholder="Filter by brand"></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Filter</button></div>
+        </div>
+    </form>
+    <div class="row g-3">
+        {% for product in products %}
+        <div class="col-md-6 col-xl-4">
+            <article class="card h-100">
+                <div class="catalog-product-image-frame">
+                    <img
+                        class="catalog-product-image js-fallback-image"
+                        src="{{ product.image_url or url_for('static', filename='images/placeholder.svg') }}"
+                        data-fallback-src="{{ url_for('static', filename='images/placeholder.svg') }}"
+                        alt="{{ product.name }} product image"
+                        loading="lazy"
+                        decoding="async">
+                </div>
+                <div class="card-body catalog-product-body p-4">
+                    <span class="match-status">{{ product.category.name }}</span>
+                    <h2 class="h5 fw-bold mt-2">{{ product.name }}</h2>
+                    <p class="text-secondary">{{ product.brand }} &middot; <strong class="text-dark">USD {{ "%.2f"|format(product.price) }}</strong></p>
+                    <p class="small">{{ product.description }}</p>
+                    <div class="catalog-product-actions d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('products.detail', product_id=product.id) }}">View details</a>
+                        <button class="btn btn-sm btn-outline-secondary compare-toggle" type="button" data-compare-product="{{ product.id }}">Add to compare</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% else %}
+        <div class="col-12"><div class="card empty-state"><strong>No products found</strong><p class="mb-0">Try changing your category or brand filters.</p></div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
